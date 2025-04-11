@@ -10,9 +10,11 @@ export default function BadgerCard(props) {
 
 const styles = StyleSheet.create({
     card: {
-        padding: 16,
-        elevation: 5,
+        padding: 8,
         borderRadius: 10,
-        backgroundColor: 'white'
+        backgroundColor: 'white',
+        shadowColor: 'black',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.3
     }
 })

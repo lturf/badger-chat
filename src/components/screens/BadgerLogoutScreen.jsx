@@ -1,12 +1,25 @@
+import * as SecureStore from 'expo-secure-store';
 import { Alert, Button, StyleSheet, Text, View } from "react-native";
 
 function BadgerLogoutScreen(props) {
 
+    function handleLogout() {
+        // delete everything in secure store
+        SecureStore.deleteItemAsync("token").then(() => {
+            SecureStore.deleteItemAsync("username").then(() => {
+                props.setIsLoggedIn(false);
+                props.setIsRegistering(false);
+                Alert.alert("Logout Sucessful", "You've successfully logged out!");
+            });
+        });
+
+    }
+
     return <View style={styles.container}>
-        <Text style={{fontSize: 24, marginTop: -100}}>Are you sure you're done?</Text>
+        <Text style={{ fontSize: 24, marginTop: -100 }}>Are you sure you're done?</Text>
         <Text>Come back soon!</Text>
-        <Text/>
-        <Button title="Logout" color="darkred" onPress={() => Alert.alert("Hmmm...", "This should do something!")}/>
+        <Text />
+        <Button title="Logout" color="crimson" onPress={handleLogout} />
 
     </View>
 }

@@ -2,11 +2,16 @@ import { Alert, Button, StyleSheet, Text, View } from "react-native";
 
 function BadgerConversionScreen(props) {
 
+    function handleSignUp() {
+        props.setIsRegistering(true);
+        props.setIsGuest(false);
+    }
+
     return <View style={styles.container}>
-        <Text style={{fontSize: 24, marginTop: -100}}>Ready to signup?</Text>
+        <Text style={{ fontSize: 24, marginTop: -100 }}>Ready to signup?</Text>
         <Text>Join BadgerChat to be able to make posts!</Text>
-        <Text/>
-        <Button title="Signup!" color="darkred" onPress={() => Alert.alert("Hmmm...", "This should do something!")}/>
+        <Text />
+        <Button title="Signup!" color="crimson" onPress={handleSignUp} />
 
     </View>
 }
